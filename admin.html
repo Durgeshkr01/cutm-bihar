@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CUTM Bihar Outreach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- LANGUAGE TOGGLE -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" id="langEn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="langHi" onclick="setLang('hi')">हिन्दी</button>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header admin-header">
+        <div class="logo-section">
+            <img src="logo.jpeg" alt="CUTM Logo" class="logo-img">
+            <div>
+                <h1 data-en="CUTM Bihar - Admin Panel" data-hi="CUTM बिहार - एडमिन पैनल">CUTM Bihar - Admin Panel</h1>
+                <p class="tagline" data-en="Student Data Management Dashboard" data-hi="छात्र डेटा प्रबंधन डैशबोर्ड">Student Data Management Dashboard</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- LOGIN SECTION -->
+    <div id="loginSection">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-icon">🔒</div>
+                <h2 data-en="Admin Login" data-hi="एडमिन लॉगिन">Admin Login</h2>
+                <p class="login-subtitle" data-en="Login to access dashboard" data-hi="डैशबोर्ड एक्सेस के लिए लॉगिन करें">Login to access dashboard</p>
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="username" data-en="Username" data-hi="यूजरनेम">Username</label>
+                        <input type="text" id="username" data-en-ph="Enter username" data-hi-ph="यूजरनेम डालें" placeholder="Enter username" required>
+                    </div>
+                    <div class="field">
+                        <label for="password" data-en="Password" data-hi="पासवर्ड">Password</label>
+                        <input type="password" id="password" data-en-ph="Enter password" data-hi-ph="पासवर्ड डालें" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="login-btn" data-en="🔓 Login" data-hi="🔓 लॉगिन करें">🔓 Login</button>
+                    <p class="login-error" id="loginError" data-en="❌ Wrong username or password!" data-hi="❌ गलत यूजरनेम या पासवर्ड!">❌ Wrong username or password!</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboardSection" class="hidden">
+        <!-- Loading -->
+        <div class="page-loader" id="pageLoader">
+            <div class="spinner"></div>
+            <p data-en="Loading data..." data-hi="डेटा लोड हो रहा है...">Loading data...</p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard hidden" id="dashContent">
+            <div class="dash-top">
+                <h2 data-en="📊 Dashboard" data-hi="📊 डैशबोर्ड">📊 Dashboard</h2>
+                <div class="dash-actions">
+                    <button class="btn-excel" onclick="downloadExcel()" data-en="📥 Excel Download" data-hi="📥 एक्सेल डाउनलोड">📥 Excel Download</button>
+                    <button class="btn-logout" onclick="adminLogout()" data-en="🚪 Logout" data-hi="🚪 लॉगआउट">🚪 Logout</button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-label" data-en="Total Students" data-hi="कुल छात्र">Total Students</div>
+                </div>
+                <div class="stat-card today">
+                    <div class="stat-number" id="todayStudents">0</div>
+                    <div class="stat-label" data-en="Today's Students" data-hi="आज के छात्र">Today's Students</div>
+                </div>
+                <div class="stat-card district">
+                    <div class="stat-number" id="totalDistricts">0</div>
+                    <div class="stat-label" data-en="Districts" data-hi="जिले">Districts</div>
+                </div>
+                <div class="stat-card course">
+                    <div class="stat-number" id="totalCourses">0</div>
+                    <div class="stat-label" data-en="Courses" data-hi="कोर्स">Courses</div>
+                </div>
+            </div>
+
+            <!-- District Wise Chart -->
+            <div class="dash-section">
+                <h3 data-en="📍 District Wise Students" data-hi="📍 जिला वार छात्र">📍 District Wise Students</h3>
+                <div class="bar-chart" id="districtChart"></div>
+            </div>
+
+            <!-- Course Wise Chart -->
+            <div class="dash-section">
+                <h3 data-en="📚 Course Wise Students" data-hi="📚 कोर्स वार छात्र">📚 Course Wise Students</h3>
+                <div class="bar-chart" id="courseChart"></div>
+            </div>
+
+            <!-- Students Table -->
+            <div class="dash-section">
+                <h3><span data-en="📋 All Students" data-hi="📋 सभी छात्र">📋 All Students</span> (<span id="tableCount">0</span>)</h3>
+                <div class="table-container">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th data-en="Name" data-hi="नाम">Name</th>
+                                <th data-en="Mobile" data-hi="मोबाइल">Mobile</th>
+                                <th data-en="District" data-hi="जिला">District</th>
+                                <th data-en="Class" data-hi="कक्षा">Class</th>
+                                <th data-en="Course" data-hi="कोर्स">Course</th>
+                                <th data-en="Date" data-hi="तारीख">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 CUTM Bihar Outreach | Admin Panel</p>
+        <a href="index.html" style="color:#aaa; font-size:11px; text-decoration:none;">📝 Student Form</a>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <!-- SheetJS for Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="lang.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
