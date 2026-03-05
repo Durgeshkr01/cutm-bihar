@@ -119,7 +119,7 @@ function renderBarChart(containerId, dataMap, barClass) {
         const pct = Math.max((count / max) * 100, 8);
         return `
             <div class="bar-item">
-                <span class="bar-label">${label}</span>
+                <span class="bar-label">${escapeHtml(label)}</span>
                 <div class="bar-track">
                     <div class="bar-fill ${barClass}" style="width: ${pct}%">${count}</div>
                 </div>
@@ -132,21 +132,43 @@ function renderTable() {
     const tbody = document.getElementById('studentTableBody');
 
     if (allStudents.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="no-data">No students registered yet</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="no-data">No students registered yet</td></tr>';
         return;
     }
 
     tbody.innerHTML = allStudents.map((s, i) => `
-        <tr>
+        <tr id="row-${s.id}">
             <td>${i + 1}</td>
-            <td>${s.name || '-'}</td>
-            <td>${s.mobile || '-'}</td>
-            <td>${s.district || '-'}</td>
-            <td>${s.classStatus || '-'}</td>
-            <td>${s.course || '-'}</td>
-            <td>${s.date || '-'}</td>
+            <td>${escapeHtml(s.name || '-')}</td>
+            <td>${escapeHtml(s.mobile || '-')}</td>
+            <td>${escapeHtml(s.district || '-')}</td>
+            <td>${escapeHtml(s.classStatus || '-')}</td>
+            <td>${escapeHtml(s.course || '-')}</td>
+            <td>${escapeHtml(s.date || '-')}</td>
+            <td><button class="btn-delete" onclick="deleteStudent('${s.id}', '${escapeHtml(s.name || '')}')" data-en="🗑️ Delete" data-hi="🗑️ हटाएं">🗑️ Delete</button></td>
         </tr>
     `).join('');
+}
+
+// Escape HTML to prevent XSS
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+// Delete student
+async function deleteStudent(id, name) {
+    if (!confirm(`Are you sure you want to delete student: ${name}?`)) return;
+
+    try {
+        await db.collection('students').doc(id).delete();
+        allStudents = allStudents.filter(s => s.id !== id);
+        renderDashboard();
+    } catch (error) {
+        console.error('Error deleting student:', error);
+        alert('Failed to delete student. Please try again.');
+    }
 }
 
 // ========== EXCEL DOWNLOAD ==========

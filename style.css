@@ -696,6 +696,26 @@ body {
     background: #fafafa;
 }
 
+/* Delete Button */
+.btn-delete {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.btn-delete:hover {
+    background: #c62828;
+    transform: scale(1.05);
+}
+
 .no-data {
     text-align: center;
     padding: 40px;

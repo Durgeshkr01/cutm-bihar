@@ -103,7 +103,7 @@
                     <label for="classStatus"><span data-en="Class" data-hi="कक्षा">Class</span> <span class="required">*</span></label>
                     <select id="classStatus" name="classStatus" required>
                         <option value="" data-en="-- Select class --" data-hi="-- कक्षा चुनें --">-- Select class --</option>
-                        <option value="Currently in 12th" data-en="Currently in 12th" data-hi="12th में पढ़ रहे हैं">Currently in 12th</option>
+                        <option value="10th Passed" data-en="10th Passed" data-hi="10th पास">10th Passed</option>
                         <option value="12th Passed" data-en="12th Passed" data-hi="12th पास">12th Passed</option>
                     </select>
                 </div>
@@ -113,13 +113,19 @@
                     <label for="course"><span data-en="Interested Course" data-hi="रुचि का कोर्स">Interested Course</span> <span class="required">*</span></label>
                     <select id="course" name="course" required>
                         <option value="" data-en="-- Select course --" data-hi="-- कोर्स चुनें --">-- Select course --</option>
-                        <option value="B.Tech">B.Tech (Engineering)</option>
-                        <option value="MBA">MBA (Business)</option>
-                        <option value="B.Sc">B.Sc (Science)</option>
-                        <option value="Agriculture">Agriculture</option>
-                        <option value="LLB">LLB (Law)</option>
-                        <option value="Other">Other</option>
+                        <option value="Diploma" class="course-10th course-12th">Diploma</option>
+                        <option value="B.Tech" class="course-12th">B.Tech (Engineering)</option>
+                        <option value="MBA" class="course-12th">MBA (Business)</option>
+                        <option value="B.Sc" class="course-12th">B.Sc (Science)</option>
+                        <option value="Agriculture" class="course-12th">Agriculture</option>
+                        <option value="Other" class="course-10th course-12th" data-en="Other" data-hi="अन्य">Other</option>
                     </select>
+                </div>
+
+                <!-- Other Course (shown when Other is selected) -->
+                <div class="field hidden" id="otherCourseField">
+                    <label for="otherCourse"><span data-en="Enter Course Name" data-hi="कोर्स का नाम लिखें">Enter Course Name</span> <span class="required">*</span></label>
+                    <input type="text" id="otherCourse" name="otherCourse" data-en-ph="Type your course here" data-hi-ph="अपना कोर्स यहाँ लिखें" placeholder="Type your course here">
                 </div>
 
                 <button type="submit" class="submit-btn" id="submitBtn">

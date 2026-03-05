@@ -8,6 +8,43 @@ const thankYouSection = document.getElementById('thankYouSection');
 const submitBtn = document.getElementById('submitBtn');
 const btnText = document.getElementById('btnText');
 const btnLoader = document.getElementById('btnLoader');
+const courseSelect = document.getElementById('course');
+const classSelect = document.getElementById('classStatus');
+const otherCourseField = document.getElementById('otherCourseField');
+const otherCourseInput = document.getElementById('otherCourse');
+
+// Show/hide "Other" course text input
+courseSelect.addEventListener('change', () => {
+    if (courseSelect.value === 'Other') {
+        otherCourseField.classList.remove('hidden');
+        otherCourseInput.required = true;
+    } else {
+        otherCourseField.classList.add('hidden');
+        otherCourseInput.required = false;
+        otherCourseInput.value = '';
+    }
+});
+
+// Filter courses based on class selection
+classSelect.addEventListener('change', () => {
+    const val = classSelect.value;
+    const options = courseSelect.querySelectorAll('option');
+    courseSelect.value = '';
+    otherCourseField.classList.add('hidden');
+    otherCourseInput.required = false;
+    otherCourseInput.value = '';
+
+    options.forEach(opt => {
+        if (!opt.value) { opt.style.display = ''; return; }
+        if (val === '10th Passed') {
+            opt.style.display = opt.classList.contains('course-10th') ? '' : 'none';
+        } else if (val === '12th Passed') {
+            opt.style.display = opt.classList.contains('course-12th') ? '' : 'none';
+        } else {
+            opt.style.display = '';
+        }
+    });
+});
 
 // Toast notification
 function showToast(message, type = 'error') {
@@ -39,11 +76,17 @@ studentForm.addEventListener('submit', async (e) => {
     const mobile = document.getElementById('mobile').value.trim();
     const district = document.getElementById('district').value;
     const classStatus = document.getElementById('classStatus').value;
-    const course = document.getElementById('course').value;
+    const courseVal = document.getElementById('course').value;
+    const course = courseVal === 'Other' ? document.getElementById('otherCourse').value.trim() : courseVal;
 
     // Validation
-    if (!name || !mobile || !district || !classStatus || !course) {
+    if (!name || !mobile || !district || !classStatus || !courseVal) {
         showToast(msg('Please fill all fields', 'कृपया सभी फील्ड भरें'));
+        return;
+    }
+
+    if (courseVal === 'Other' && !course) {
+        showToast(msg('Please enter your course name', 'कृपया अपने कोर्स का नाम लिखें'));
         return;
     }
 
@@ -94,5 +137,10 @@ function resetForm() {
     thankYouSection.classList.add('hidden');
     formSection.classList.remove('hidden');
     document.querySelector('.hero').classList.remove('hidden');
+    otherCourseField.classList.add('hidden');
+    otherCourseInput.required = false;
+    otherCourseInput.value = '';
+    // Show all course options again
+    courseSelect.querySelectorAll('option').forEach(opt => opt.style.display = '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
